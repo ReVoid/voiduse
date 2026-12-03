@@ -133,7 +133,7 @@ export function useTimeZone(initialValue?: MaybeRefOrGetter<TimeZoneName | null 
    * ```
    */
   function isTimeZone(v: unknown): v is TimeZoneName {
-    return (TIME_ZONE_NAMES as readonly unknown[]).includes(v);
+    return TIME_ZONE_NAMES.includes(v as TimeZoneName);
   }
 
   return {
