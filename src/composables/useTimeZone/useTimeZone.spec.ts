@@ -13,9 +13,12 @@ import { useTimeZone } from './useTimeZone';
 
 import type { TimeZoneName } from './useTimeZone.types';
 
-import { TIME_ZONE_NAMES, TIME_ZONES } from './useTimeZone.constants';
+import {
+  TIME_ZONE_NAMES,
+  TIME_ZONES,
+} from './useTimeZone.constants';
 
-describe(useTimeZone.name, () => {
+describe('useTimeZone', () => {
   test('Defaults to UTC', () => {
     const { timeZone, offset } = useTimeZone();
 
