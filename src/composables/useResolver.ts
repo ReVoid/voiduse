@@ -1,5 +1,4 @@
 import {
-  ref,
   unref,
   computed,
   type MaybeRef,
@@ -19,11 +18,3 @@ export function useResolver<
     return resolver[unref(predicate)];
   });
 }
-
-const status = ref<'Success' | 'Error' | 'Unknown'>('Unknown');
-
-const result = useResolver(status, {
-  "Success": "OK",
-  "Error": "Not OK",
-  "Unknown": "We don't know",
-});
