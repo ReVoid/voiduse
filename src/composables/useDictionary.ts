@@ -4,10 +4,11 @@ import {
   readonly,
   unref,
 } from 'vue';
+
 import {
   isFunction,
   isString,
-} from '@vue/shared';
+} from '@sindresorhus/is';
 
 type OutputFn = (...args: unknown[]) => string;
 
@@ -36,5 +37,3 @@ export function useDictionary<
     output: readonly(output),
   }
 }
-
-const x = useDictionary('Success' as const, { Success: 'OK' as const })

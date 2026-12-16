@@ -11,10 +11,12 @@
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
+    "test": "npm run test:unit",
     "test:unit": "vitest",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix --cache",
+    "lint:check": "eslint . --max-warnings 0",
     "format": "prettier --write src/",
     "install:skills": "npx skills experimental_install",
     "generate:time-zones": "node src/composables/useTimeZone/scripts/generate-time-zones.ts"

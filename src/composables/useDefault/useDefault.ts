@@ -1,24 +1,43 @@
 import {
   ref,
-  unref,
+  toValue,
   computed,
   type Ref,
-  type MaybeRef,
+  type MaybeRefOrGetter,
 } from 'vue';
 
-import { isNullOrUndefined } from '@sindresorhus/is'
+import {
+  isPlainObject,
+  isArray,
+} from '@sindresorhus/is';
 
 import {
+  cloneDeep,
   isEqual,
   mergeWith,
 } from 'lodash-es';
 
-type ConsistentOutput<T> = T extends object
+type ConsistentOutput<T> = T extends Record<string, unknown>
   ? Required<T>
   : NonNullable<T>;
 
+type UpdatePayload<T> = T extends readonly unknown[]
+  ? T
+  : T extends object
+    ? { [Key in keyof T]?: T[Key] | null | undefined }
+    : T;
+
+function clone<T>(source: MaybeRefOrGetter<T>): T {
+  const value = toValue(source);
+
+  return isArray(value) || isPlainObject(value)
+    ? cloneDeep(value)
+    : value;
+}
+
 /**
  * Safe value with default fallback and flexible API.
+ * Object updates use the keys of the default object.
  *
  * Implements [Null Object Pattern]{@link https://refactoring.guru/introduce-null-object}.
  *
@@ -41,8 +60,8 @@ type ConsistentOutput<T> = T extends object
  * ```
  */
 // TODO: Implement value argument as first argument.
-export function useDefault<T>(defaultValue: MaybeRef<ConsistentOutput<T>>) {
-  const _item = ref<ConsistentOutput<T>>(unref(defaultValue)) as Ref<ConsistentOutput<T>>;
+export function useDefault<T>(defaultValue: MaybeRefOrGetter<ConsistentOutput<T>>) {
+  const _item = ref(clone(defaultValue)) as Ref<ConsistentOutput<T>>;
 
   /**
    * Consistent value with default fallback.
@@ -62,7 +81,7 @@ export function useDefault<T>(defaultValue: MaybeRef<ConsistentOutput<T>>) {
    * item.value = { name: 'Jane', salary: undefined }; // { name: 'Jane', salary: 0 }
    * ```
    */
-  const item = computed<ConsistentOutput<T>, Partial<T>>({
+  const item = computed<ConsistentOutput<T>, UpdatePayload<T>>({
     get() {
       return _item.value;
     },
@@ -88,10 +107,9 @@ export function useDefault<T>(defaultValue: MaybeRef<ConsistentOutput<T>>) {
    * ```
    */
   const isDefault = computed<boolean>(() => {
-    return isEqual(item.value, defaultValue);
+    return isEqual(item.value, toValue(defaultValue));
   });
 
-  // TODO: Check with array type
   /**
    * Helper to avoid `computed` {@link https://github.com/vuejs/language-tools/issues/5793 issue} in `template` section.
    *
@@ -100,6 +118,7 @@ export function useDefault<T>(defaultValue: MaybeRef<ConsistentOutput<T>>) {
    * ```vue
    * <script setup lang="ts">
    *   const { update } = useDefault({ name: 'Unknown', salary: 0 });
+   *
    *   const payload = { name: 'John' };
    * </script>
    *
@@ -111,14 +130,32 @@ export function useDefault<T>(defaultValue: MaybeRef<ConsistentOutput<T>>) {
    * </template>
    * ```
    */
-  function update(payload: MaybeRef<Partial<T>>): void {
-    _item.value = mergeWith({}, defaultValue, unref(payload), (before, after, key: keyof typeof defaultValue) => {
-      if (isNullOrUndefined(after)) {
-        return defaultValue[key];
-      }
+  function update(payload: MaybeRefOrGetter<UpdatePayload<T>>): void {
+    const changes = toValue(payload);
+    const defaults = toValue(defaultValue);
 
-      return after;
-    });
+    if (isPlainObject(changes) && isPlainObject(defaults)) {
+      const current = _item.value;
+      const currentFields: Record<string, unknown> = isPlainObject(current) ? current : {};
+
+      // When the customizer returns undefined, mergeWith falls back to the source value.
+      const fields = Object.fromEntries(Object.keys(defaults).map((key) => [key, undefined]));
+      const output = mergeWith({ ...fields }, fields, (_, __, key) => {
+        const hasChange = Object.prototype.propertyIsEnumerable.call(changes, key);
+
+        if (!hasChange && Object.hasOwn(currentFields, key)) {
+          return currentFields[key];
+        }
+
+        const value = hasChange ? changes[key] : undefined;
+        return value ?? clone(() => defaults[key]);
+      });
+
+      _item.value = output as ConsistentOutput<T>;
+      return;
+    }
+
+    _item.value = changes as ConsistentOutput<T>;
   }
 
   /**
@@ -134,7 +171,7 @@ export function useDefault<T>(defaultValue: MaybeRef<ConsistentOutput<T>>) {
    * ```
    */
   function reset(): void {
-    update(defaultValue);
+    _item.value = clone(defaultValue);
   }
 
   return {
