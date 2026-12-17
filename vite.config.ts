@@ -1,4 +1,6 @@
-import { fileURLToPath, URL } from 'node:url'
+import { fileURLToPath, URL } from 'node:url';
+import { resolve } from 'node:path';
+
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -10,6 +12,16 @@ export default defineConfig({
     vue(),
     vueDevTools(),
   ],
+  build: {
+    lib: {
+      entry: resolve(import.meta.dirname, 'src/composables/index.ts'),
+      formats: ['es'],
+      fileName: 'index',
+    },
+    rollupOptions: {
+      external: ['vue'],
+    }
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
