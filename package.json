@@ -1,6 +1,7 @@
 {
   "name": "voiduse",
-  "version": "0.0.0",
+  "description": "A collection of advanced, strongly typed Vue composables",
+  "version": "0.1.0",
   "private": false,
   "repository": "https://github.com/ReVoid/voiduse.git",
   "type": "module",
