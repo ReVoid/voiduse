@@ -5,7 +5,7 @@ import {
 
 import {
   useDefault,
-} from '../../composables';
+} from '../composables';
 
 type Person = {
   name: string;

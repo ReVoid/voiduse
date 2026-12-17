@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useValidation } from '../../composables';
+import { useValidation } from '../composables';
 
 const { form, isValid, isLoading, validation, reset, validate, submit } = useValidation(
   { firstName: '', lastName: '', age: 30, max: 70 },

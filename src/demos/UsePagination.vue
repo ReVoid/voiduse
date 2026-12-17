@@ -5,7 +5,7 @@ import {
   onMounted,
 } from 'vue';
 
-import { usePagination } from '../../composables';
+import { usePagination } from '../composables';
 
 const {
   items,

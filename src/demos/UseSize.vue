@@ -5,7 +5,7 @@ import {
 
 import {
   useSize,
-} from '../../composables';
+} from '../composables';
 
 type Size = {
   width: number | string;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
   useTimeZone,
-} from '../../composables';
+} from '../composables';
 
 const {
   timeZone,

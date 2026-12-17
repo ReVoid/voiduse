@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
   useLocale,
-} from '../../composables';
+} from '../composables';
 
 const {
   locale,

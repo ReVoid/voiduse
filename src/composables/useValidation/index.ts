@@ -1,3 +1,1 @@
-export * from './useValidation';
-
-// Do not export types!
+export { useValidation } from './useValidation';

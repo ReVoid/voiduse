@@ -11,7 +11,7 @@ import { isFunction } from '@sindresorhus/is'
 
 import {
   useLoading,
-} from '../composables';
+} from '../index.ts';
 
 type PaginatedData<T> = {
     items: T[];
@@ -22,6 +22,8 @@ type PaginatedData<T> = {
 
 // TODO: Add the limit + offset common signature
 // TODO: Add the no-promise overload signature
+// TODO: Add tests
+// TODO: Add query string reflection (may be vueuse/useUrlSearchParams)
 type Source<T> =
     | T[]
     | ((page: number, size: number) => Promise<PaginatedData<T>>);
