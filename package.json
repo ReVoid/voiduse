@@ -19,7 +19,8 @@
     "lint:check": "eslint . --max-warnings 0",
     "format": "prettier --write src/",
     "install:skills": "npx skills install",
-    "generate:time-zones": "node src/composables/useTimeZone/scripts/generate-time-zones.ts"
+    "generate:time-zones": "node src/composables/useTimeZone/scripts/generate-time-zones.ts",
+    "bundle:analyze": "npx vite-bundle-analyzer"
   },
   "dependencies": {
     "@sindresorhus/is": "^8.1.0",
