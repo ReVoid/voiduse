@@ -7,3 +7,4 @@ export { default as UseSize } from './UseSize.vue';
 export { default as UseLocale } from './UseLocale.vue';
 export { default as UseTimeZone } from './UseTimeZone.vue';
 export { default as UseList } from './UseList.vue';
+export { default as UseToggleGroup } from './UseToggleGroup.vue';

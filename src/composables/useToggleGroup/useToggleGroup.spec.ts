@@ -1,5 +1,7 @@
 import { describe, test, expect } from 'vitest';
 
+import { proxyRefs } from 'vue';
+
 import { useToggleGroup } from './useToggleGroup';
 
 import { ref } from 'vue';
@@ -13,8 +15,8 @@ describe('useToggleGroup', () => {
         lastName: ref(false),
       },
     },
-  ])('Converts an array of keys to ref object', ({ payload, expected }) => {
-    expect(useToggleGroup(payload)).toEqual(expected);
+  ])('Converts an array of keys into an object of refs', ({ payload, expected }) => {
+    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
   });
 
   test.each([
@@ -25,8 +27,8 @@ describe('useToggleGroup', () => {
         lastName: ref(false),
       },
     },
-  ])('Converts an array of non-normalized keys to ref object', ({ payload, expected }) => {
-    expect(useToggleGroup(payload)).toEqual(expected);
+  ])('Normalizes array keys to camelCase', ({ payload, expected }) => {
+    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
   });
 
   test.each([
@@ -37,8 +39,8 @@ describe('useToggleGroup', () => {
         lastName: ref(false),
       },
     },
-  ])('Converts an object to ref object', ({ payload, expected }) => {
-    expect(useToggleGroup(payload)).toEqual(expected);
+  ])('Converts an object into an object of refs', ({ payload, expected }) => {
+    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
   });
 
   test.each([
@@ -49,8 +51,8 @@ describe('useToggleGroup', () => {
         lastName: ref(false),
       },
     },
-  ])('Converts an object with non-normalized keys to ref object', ({ payload, expected }) => {
-    expect(useToggleGroup(payload)).toEqual(expected);
+  ])('Normalizes object keys to camelCase', ({ payload, expected }) => {
+    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
   });
 
   test.each([
@@ -77,21 +79,35 @@ describe('useToggleGroup', () => {
         firstName: ref(false),
       },
     },
-  ])('Omits non-string keys', ({ payload, expected }) => {
-    expect(useToggleGroup(payload)).toEqual(expected);
+  ])('Ignores non-string keys', ({ payload, expected }) => {
+    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
   });
 
-  test('Sets the only boolean value as initial value', () => {
+  test('Activates a toggle when exactly one value is true', () => {
     const PAYLOAD = {
       isFoo: true,
       isBar: false,
       isBaz: false,
     };
 
-    expect(useToggleGroup(PAYLOAD)).toEqual({
+    expect(proxyRefs(useToggleGroup(PAYLOAD))).toEqual(proxyRefs({
       isFoo: ref(true),
       isBar: ref(false),
       isBaz: ref(false),
+    }));
+  });
+
+  test('Deactivates all other toggles when one is activated', () => {
+    const { isFoo, isBar, isBaz } = useToggleGroup({
+      isFoo: false,
+      isBar: true,
+      isBaz: false,
     });
+
+    isFoo.value = true;
+
+    expect(isFoo.value).toBe(true);
+    expect(isBar.value).toBe(false);
+    expect(isBaz.value).toBe(false);
   });
 })

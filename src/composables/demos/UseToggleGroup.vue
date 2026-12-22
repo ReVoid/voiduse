@@ -11,7 +11,7 @@ const { firstName, lastName } = useToggleGroup({
 
 <template>
   <article>
-    <p>Click any checkbox and the others will be unchecked themself</p>
+    <p>Checking one box automatically unchecks the others.</p>
     <label>
       <span>isFoo</span>
       <input type="checkbox" v-model="isFoo" />
@@ -24,7 +24,7 @@ const { firstName, lastName } = useToggleGroup({
   </article>
 
   <article>
-    <p>Try objects too</p>
+    <p>You can also initialize a toggle group from an object.</p>
 
     <label>
       <span>firstName</span>

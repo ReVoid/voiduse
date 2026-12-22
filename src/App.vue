@@ -9,6 +9,7 @@ import {
   UseLocale,
   UseTimeZone,
   UseList,
+  UseToggleGroup,
 } from './composables/demos';
 </script>
 
@@ -45,4 +46,9 @@ import {
   <UseTimeZone />
 
   <UseList />
+
+  <article>
+    <h2>useToggleGroup</h2>
+    <UseToggleGroup />
+  </article>
 </template>
