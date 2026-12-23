@@ -6,7 +6,7 @@
   "repository": "https://github.com/ReVoid/voiduse.git",
   "type": "module",
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
   },
   "exports": {
     ".": {
@@ -14,7 +14,9 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
@@ -34,7 +36,8 @@
   },
   "dependencies": {
     "@sindresorhus/is": "^8.1.0",
-    "lodash-es": "^4.18.1"
+    "lodash-es": "^4.18.1",
+    "type-fest": "^6.0.3"
   },
   "devDependencies": {
     "@tsconfig/node22": "^22.0.2",
@@ -55,7 +58,6 @@
     "npm-run-all2": "^8.0.4",
     "prettier": "^3.9.10",
     "sass-embedded": "^1.97.0",
-    "type-fest": "^6.0.3",
     "typescript": "^6.0.3",
     "vite": "^7.3.8",
     "vite-plugin-vue-devtools": "^8.0.3",
