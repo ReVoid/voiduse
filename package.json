@@ -10,8 +10,8 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/types/composables/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
     }
   },
   "files": [
@@ -19,11 +19,12 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "dev:demo": "vite",
+    "build": "tsdown",
+    "build:demo": "vite build",
     "preview": "vite preview",
     "test": "npm run test:unit",
     "test:unit": "vitest",
-    "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix --cache",
     "lint:check": "eslint . --max-warnings 0",
@@ -55,9 +56,9 @@
     "eslint-plugin-vue": "^10.6.2",
     "jiti": "^2.6.1",
     "jsdom": "^31.0.1",
-    "npm-run-all2": "^8.0.4",
     "prettier": "^3.9.10",
     "sass-embedded": "^1.97.0",
+    "tsdown": "^0.23.11",
     "typescript": "^6.0.3",
     "vite": "^7.3.8",
     "vite-plugin-vue-devtools": "^8.0.3",

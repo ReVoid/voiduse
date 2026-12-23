@@ -1,7 +1,4 @@
-import { fileURLToPath, URL } from 'node:url';
-import { resolve } from 'node:path';
-
-
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
@@ -13,14 +10,7 @@ export default defineConfig({
     vueDevTools(),
   ],
   build: {
-    lib: {
-      entry: resolve(import.meta.dirname, 'src/composables/index.ts'),
-      formats: ['es'],
-      fileName: 'index',
-    },
-    rollupOptions: {
-      external: ['vue'],
-    }
+    outDir: 'dist-demo',
   },
   resolve: {
     alias: {
