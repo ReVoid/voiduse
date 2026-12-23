@@ -29,7 +29,7 @@
     "lint:check": "eslint . --max-warnings 0",
     "format": "prettier --write src/",
     "install:skills": "npx skills install",
-    "generate:time-zones": "node src/composables/useTimeZone/scripts/generate-time-zones.ts"
+    "generate:time-zones": "node src/useTimeZone/scripts/generate-time-zones.ts"
   },
   "peerDependencies": {
     "vue": "^3.5.25"

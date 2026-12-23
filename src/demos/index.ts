@@ -1,8 +1,8 @@
-export { default as UseDefault } from './UseDefault.vue';
-export { default as UseList } from './UseList.vue';
-export { default as UseLoading } from './UseLoading.vue';
-export { default as UseLocale } from './UseLocale.vue';
-export { default as UsePagination } from './UsePagination.vue';
-export { default as UseSize } from './UseSize.vue';
-export { default as UseTimeZone } from './UseTimeZone.vue';
-export { default as UseValidation } from './UseValidation.vue';
+export { default as UseDefault } from '@/useDefault/UseDefault.demo.vue';
+export { default as UseList } from '@/useList/UseList.demo.vue';
+export { default as UseLoading } from '@/useLoading/UseLoading.demo.vue';
+export { default as UseLocale } from '@/useLocale/UseLocale.demo.vue';
+export { default as UsePagination } from '@/usePagination/UsePagination.demo.vue';
+export { default as UseSize } from '@/useSize/UseSize.demo.vue';
+export { default as UseTimeZone } from '@/useTimeZone/UseTimeZone.demo.vue';
+export { default as UseValidation } from '@/useValidation/UseValidation.demo.vue';
