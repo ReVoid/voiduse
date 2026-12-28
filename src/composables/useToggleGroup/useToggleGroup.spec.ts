@@ -9,10 +9,10 @@ import { ref } from 'vue';
 describe('useToggleGroup', () => {
   test.each([
     {
-      payload: ['firstName', 'lastName'],
+      payload: ['isPending', 'isError'],
       expected: {
-        firstName: ref(false),
-        lastName: ref(false),
+        isPending: ref(false),
+        isError: ref(false),
       },
     },
   ])('Converts an array of keys into an object of refs', ({ payload, expected }) => {
@@ -21,10 +21,10 @@ describe('useToggleGroup', () => {
 
   test.each([
     {
-      payload: ['first name', 'Last Name'],
+      payload: ['is pending', 'Is Error'],
       expected: {
-        firstName: ref(false),
-        lastName: ref(false),
+        isPending: ref(false),
+        isError: ref(false),
       },
     },
   ])('Normalizes array keys to camelCase', ({ payload, expected }) => {
@@ -33,22 +33,20 @@ describe('useToggleGroup', () => {
 
   test.each([
     {
-      payload: { firstName: 'John', lastName: 'Doe' },
+      payload: {
+        isPending: 'Pending',
+        isError: 'Error',
+      },
       expected: {
-        firstName: ref(false),
-        lastName: ref(false),
+        isPending: ref(false),
+        isError: ref(false),
       },
     },
-  ])('Converts an object into an object of refs', ({ payload, expected }) => {
-    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
-  });
-
-  test.each([
     {
-      payload: { 'first name': 'John', 'Last Name': 'Doe' },
+      payload: { 'is pending': 'Pending', 'Is Error': 'Error' },
       expected: {
-        firstName: ref(false),
-        lastName: ref(false),
+        isPending: ref(false),
+        isError: ref(false),
       },
     },
   ])('Normalizes object keys to camelCase', ({ payload, expected }) => {
@@ -58,25 +56,25 @@ describe('useToggleGroup', () => {
   test.each([
     {
       payload: [
-        'firstName',
-        Symbol('lastName'),
+        'isPending',
+        Symbol('isError'),
         0,
         undefined,
         null,
       ],
       expected: {
-        firstName: ref(false),
+        isPending: ref(false),
       },
     },
     {
       payload: {
-        firstName: 'John',
-        [Symbol('lastName')]: 'Doe',
+        isPending: 'Pending',
+        [Symbol('isError')]: 'Error',
         [0]: 0,
         ['1']: 1,
       },
       expected: {
-        firstName: ref(false),
+        isPending: ref(false),
       },
     },
   ])('Ignores non-string keys', ({ payload, expected }) => {
@@ -85,29 +83,60 @@ describe('useToggleGroup', () => {
 
   test('Activates a toggle when exactly one value is true', () => {
     const PAYLOAD = {
-      isFoo: true,
-      isBar: false,
-      isBaz: false,
+      isPending: true,
+      isError: false,
+      isCompleted: false,
     };
 
     expect(proxyRefs(useToggleGroup(PAYLOAD))).toEqual(proxyRefs({
-      isFoo: ref(true),
-      isBar: ref(false),
-      isBaz: ref(false),
+      isPending: ref(true),
+      isError: ref(false),
+      isCompleted: ref(false),
     }));
   });
 
+  test.each([
+    {
+      payload: {
+        isPending: true,
+        isError: false,
+        isCompleted: true,
+      },
+      expected: {
+        isPending: ref(false),
+        isError: ref(false),
+        isCompleted: ref(false),
+      }
+    }
+  ])('Leaves all toggles inactive when multiple values are true', ({ payload, expected }) => {
+    expect(proxyRefs(useToggleGroup(payload))).toEqual(proxyRefs(expected));
+  });
+
   test('Deactivates all other toggles when one is activated', () => {
-    const { isFoo, isBar, isBaz } = useToggleGroup({
-      isFoo: false,
-      isBar: true,
-      isBaz: false,
+    const { isPending, isError, isCompleted } = useToggleGroup({
+      isPending: true,
+      isError: false,
+      isCompleted: false,
     });
 
-    isFoo.value = true;
+    isCompleted.value = true;
 
-    expect(isFoo.value).toBe(true);
-    expect(isBar.value).toBe(false);
-    expect(isBaz.value).toBe(false);
+    expect(isPending.value).toBe(false);
+    expect(isError.value).toBe(false);
+    expect(isCompleted.value).toBe(true);
+  });
+
+  test('Leaves all toggles inactive when the active toggle is deactivated', () => {
+    const { isPending, isError, isCompleted } = useToggleGroup({
+      isPending: true,
+      isError: false,
+      isCompleted: false,
+    });
+
+    isPending.value = false;
+
+    expect(isPending.value).toBe(false);
+    expect(isError.value).toBe(false);
+    expect(isCompleted.value).toBe(false);
   });
 })
