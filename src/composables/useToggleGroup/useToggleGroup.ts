@@ -4,7 +4,7 @@ import {
   isArray,
   isPlainObject,
   isNonEmptyStringAndNotWhitespace,
-  isNumericString, isBoolean,
+  isNumericString,
 } from '@sindresorhus/is';
 
 import { camelCase } from 'lodash-es';
@@ -19,51 +19,45 @@ export function useToggleGroup<const T extends object>(schema: MaybeRefOrGetter<
 export function useToggleGroup<const T extends readonly unknown[] | object>(payload: T): UseToggleGroupReturn<T> {
   const value = toValue(payload);
 
-  // Set the initial active toggle only if exactly one value is true.
-  const active = ref<string | undefined>((() => {
-      if (isPlainObject(value)) {
-        const keys = Object.entries(value)
-          .filter(([, value]) => isBoolean(value) && value)
-          .map(([key]) => key);
+  const isKey = (v: unknown): v is string => {
+    return isNonEmptyStringAndNotWhitespace(v) && !isNumericString(v);
+  };
 
-        if (keys.length === 1) {
-          return keys.at(0);
-        }
+  const keys: string[] = (() => {
+    const keys: string[] = [];
+
+    if (isArray(value)) {
+      return keys.concat(value.filter(isKey));
+    }
+
+    if (isPlainObject(value)) {
+      return keys.concat(Object.keys(value).filter(isKey));
+    }
+
+    throw new Error('Argument out of range');
+  })();
+
+  // Set the initial active toggle only if exactly one valid key has a true value.
+  const active = ref<string | undefined>(
+    (() => {
+      if (!isPlainObject(value)) {
+        return undefined;
       }
 
-      return undefined;
+      const checked = keys.filter((key) => value[key] === true);
+
+      return checked.length === 1
+        ? checked.at(0)
+        : undefined;
     })(),
   );
 
-  let state: UseToggleGroupReturn<T> = {};
-
-  // TODO: Extract the reusable logic.
-  if (isArray(value)) {
-    state = value
-      .filter(isNonEmptyStringAndNotWhitespace)
-      .filter((i) => !isNumericString(i))
-      .reduce((accum, key) => {
-        return {
-          ...accum,
-          [camelCase(key)]: useToggle(key, active),
-        };
-      }, state);
-  } else if (isPlainObject(value)) {
-    state = Object
-      .keys(value)
-      .filter(isNonEmptyStringAndNotWhitespace)
-      .filter((i) => !isNumericString(i))
-      .reduce((accum, key) => {
-        return {
-          ...accum,
-          [camelCase(key)]: useToggle(key, active),
-        };
-      }, state);
-  } else {
-    throw new Error('Argument out of range');
-  }
-
-  return state;
+  return keys.reduce((accum, k) => {
+    return {
+      ...accum,
+      [camelCase(k)]: useToggle(k, active),
+    };
+  }, {});
 }
 
 // A local utility to reuse logic. Don't export it!
