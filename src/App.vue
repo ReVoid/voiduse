@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   UseLoading,
-  UseStack,
   UsePagination,
   UseDefault,
   UseValidation,
@@ -10,42 +9,49 @@ import {
   UseTimeZone,
   UseList,
   UseToggleGroup,
-} from './composables/demos';
+} from './demos';
 </script>
 
 <template>
   <article>
-    <h2>useLoading.ts</h2>
+    <h2>useLoading</h2>
     <UseLoading />
   </article>
 
   <article>
-    <h2>useStack.ts</h2>
-    <UseStack />
-  </article>
-
-  <article>
-    <h2>usePagination.ts</h2>
+    <h2>usePagination</h2>
     <UsePagination />
   </article>
 
   <article>
-    <h2>useDefault.ts</h2>
+    <h2>useDefault</h2>
     <UseDefault />
   </article>
 
   <article>
-    <h2>useValidation.ts</h2>
+    <h2>useValidation</h2>
     <UseValidation />
   </article>
 
-  <UseSize />
+  <article>
+    <h2>useSize</h2>
+    <UseSize />
+  </article>
 
-  <UseLocale />
+  <article>
+    <h2>useLocale</h2>
+    <UseLocale />
+  </article>
 
-  <UseTimeZone />
+  <article>
+    <h2>useTimeZone</h2>
+    <UseTimeZone />
+  </article>
 
-  <UseList />
+  <article>
+    <h2>useList</h2>
+    <UseList />
+  </article>
 
   <article>
     <h2>useToggleGroup</h2>
