@@ -1,31 +1,46 @@
 {
-  "name": "voiduse",
-  "version": "0.0.0",
+  "name": "@voompidu/use",
+  "description": "A collection of advanced, strongly typed Vue composables",
+  "version": "0.1.0",
   "private": false,
+  "license": "MIT",
   "repository": "https://github.com/ReVoid/voiduse.git",
   "type": "module",
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "dev:demo": "vite",
+    "build": "tsdown",
+    "build:demo": "vite build",
     "preview": "vite preview",
     "test": "npm run test:unit",
     "test:unit": "vitest",
-    "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix --cache",
     "lint:check": "eslint . --max-warnings 0",
     "format": "prettier --write src/",
     "install:skills": "npx skills install",
-    "generate:time-zones": "node src/composables/useTimeZone/scripts/generate-time-zones.ts",
+    "generate:time-zones": "node src/useTimeZone/scripts/generate-time-zones.ts",
     "bundle:analyze": "npx vite-bundle-analyzer"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.25"
   },
   "dependencies": {
     "@sindresorhus/is": "^8.1.0",
     "lodash-es": "^4.18.1",
-    "vue": "^3.5.25"
+    "type-fest": "^6.0.3"
   },
   "devDependencies": {
     "@tsconfig/node22": "^22.0.2",
@@ -43,14 +58,17 @@
     "eslint-plugin-vue": "^10.6.2",
     "jiti": "^2.6.1",
     "jsdom": "^31.0.1",
-    "npm-run-all2": "^8.0.4",
     "prettier": "^3.9.10",
     "sass-embedded": "^1.97.0",
-    "type-fest": "^6.0.3",
+    "tsdown": "^0.23.11",
     "typescript": "^6.0.3",
     "vite": "^7.3.8",
     "vite-plugin-vue-devtools": "^8.0.3",
     "vitest": "^5.1.2",
+    "vue": "^3.5.25",
     "vue-tsc": "^3.2.5"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
