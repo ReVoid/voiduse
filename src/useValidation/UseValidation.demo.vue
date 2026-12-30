@@ -36,46 +36,51 @@ function onSubmit(): void {
 </script>
 
 <template>
-  <form novalidate @submit.prevent>
-    <h3>Form isValid: {{ isValid }}</h3>
+  <article>
+    <h2>useValidation</h2>
 
-    <p v-if="isLoading">Validating...</p>
+    <form novalidate @submit.prevent>
+      <h3>Form isValid: {{ isValid }}</h3>
 
-    <div>
-      <label>
-        <span>Firstname</span>
-        <input v-model="form.firstName" :class="{ valid: validation.firstName.isValid }" />
-      </label>
-      <p :class="{ invalid: validation.firstName.isInvalid }">
-        {{ validation.firstName.isPending ? 'Pending...' : validation.firstName.message }}
-      </p>
-    </div>
-    <div>
-      <label>
-        <span>Lastname</span>
-        <input v-model="form.lastName" :class="{ valid: validation.lastName.isValid }" />
-      </label>
-      <p :class="{ invalid: validation.lastName.isInvalid }">
-        {{ validation.lastName.isPending ? 'Pending...' : validation.lastName.message }}
-      </p>
-    </div>
+      <p v-if="isLoading">Validating...</p>
 
-    <div>
-      <label>
-        <span>Age</span>
-        <input v-model.number="form.age" :class="{ valid: validation.age.isValid }" />
-        <input v-model.number="form.max" type="number" />
-      </label>
-      <p :class="{ invalid: validation.age.isInvalid }">
-        {{ validation.lastName.isPending ? 'Pending...' : validation.age.message }}
-      </p>
-    </div>
-    <div>
-      <button @click="reset">Reset</button>
-      <button @click="validate">Validate</button>
-      <button @click="onSubmit">Submit</button>
-    </div>
-  </form>
+      <div>
+        <label>
+          <span>Firstname</span>
+          <input v-model="form.firstName" :class="{ valid: validation.firstName.isValid }" />
+        </label>
+        <p :class="{ invalid: validation.firstName.isInvalid }">
+          {{ validation.firstName.isPending ? 'Pending...' : validation.firstName.message }}
+        </p>
+      </div>
+      <div>
+        <label>
+          <span>Lastname</span>
+          <input v-model="form.lastName" :class="{ valid: validation.lastName.isValid }" />
+        </label>
+        <p :class="{ invalid: validation.lastName.isInvalid }">
+          {{ validation.lastName.isPending ? 'Pending...' : validation.lastName.message }}
+        </p>
+      </div>
+
+      <div>
+        <label>
+          <span>Age</span>
+          <input v-model.number="form.age" :class="{ valid: validation.age.isValid }" />
+          <input v-model.number="form.max" type="number" />
+        </label>
+        <p :class="{ invalid: validation.age.isInvalid }">
+          {{ validation.lastName.isPending ? 'Pending...' : validation.age.message }}
+        </p>
+      </div>
+      <div>
+        <button @click="reset">Reset</button>
+        <button @click="validate">Validate</button>
+        <button @click="onSubmit">Submit</button>
+      </div>
+    </form>
+  </article>
+
 </template>
 
 <style lang="scss">

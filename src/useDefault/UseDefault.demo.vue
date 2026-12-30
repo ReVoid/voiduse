@@ -30,6 +30,7 @@ const {
 
 <template>
   <article>
+    <h2>useDefault</h2>
     <div>
       <strong>
         Update with:
