@@ -56,81 +56,85 @@ onMounted(() => {
 </script>
 
 <template>
-  <p>
-    Items: {{ items }}
-  </p>
+  <article>
+    <h2>usePagination</h2>
 
-  <p>
-    Shown {{ `${items.length} of ${total}` }}
-  </p>
+    <p>
+      Items: {{ items }}
+    </p>
 
-  <label>
-    Max number
-    <input
-      v-model.number="filter"
-      type="number"
-    />
-  </label>
+    <p>
+      Shown {{ `${items.length} of ${total}` }}
+    </p>
 
-  <nav v-if="hasPages">
-    <button
-      :disabled="isFirst"
-      @click="first"
-    >
-      First
-    </button>
+    <label>
+      Max number
+      <input
+        v-model.number="filter"
+        type="number"
+      />
+    </label>
 
-    <button
-      :disabled="!hasPrev"
-      @click="prev"
-    >
-      Prev
-    </button>
-
-    <button
-      v-for="pageNumber in count"
-      :key="pageNumber"
-      :disabled="pageNumber === page"
-      @click="page = pageNumber"
-    >
-      {{ pageNumber }}
-    </button>
-
-    <button
-      :disabled="!hasNext"
-      @click="next">
-      Next
-    </button>
-
-    <button
-      :disabled="isLast"
-      @click="last">
-      Last
-    </button>
-
-    <button
-      :disabled="!hasNext"
-      @click="append"
-    >
-      Append
-    </button>
-
-    <button @click="refresh">
-      Refresh
-    </button>
-
-    <select v-model="size">
-      <option
-        v-for="size in sizes"
-        :key="size"
-        :value="size"
+    <nav v-if="hasPages">
+      <button
+        :disabled="isFirst"
+        @click="first"
       >
-        {{ size }}
-      </option>
-    </select>
-  </nav>
+        First
+      </button>
 
-  <p v-if="isLoading">
-    Loading...
-  </p>
+      <button
+        :disabled="!hasPrev"
+        @click="prev"
+      >
+        Prev
+      </button>
+
+      <button
+        v-for="pageNumber in count"
+        :key="pageNumber"
+        :disabled="pageNumber === page"
+        @click="page = pageNumber"
+      >
+        {{ pageNumber }}
+      </button>
+
+      <button
+        :disabled="!hasNext"
+        @click="next">
+        Next
+      </button>
+
+      <button
+        :disabled="isLast"
+        @click="last">
+        Last
+      </button>
+
+      <button
+        :disabled="!hasNext"
+        @click="append"
+      >
+        Append
+      </button>
+
+      <button @click="refresh">
+        Refresh
+      </button>
+
+      <select v-model="size">
+        <option
+          v-for="size in sizes"
+          :key="size"
+          :value="size"
+        >
+          {{ size }}
+        </option>
+      </select>
+    </nav>
+
+    <p v-if="isLoading">
+      Loading...
+    </p>
+  </article>
 </template>

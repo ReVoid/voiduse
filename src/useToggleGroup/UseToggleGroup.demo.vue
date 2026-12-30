@@ -3,14 +3,20 @@ import { useToggleGroup } from './index';
 
 const { isFoo, isBar } = useToggleGroup(['isFoo', 'isBar']);
 
-const { firstName, lastName } = useToggleGroup({
-  firstName: 'John',
-  lastName: 'Doe',
+const {
+  isPending,
+  isError,
+  isCompleted,
+} = useToggleGroup({
+  isPending: true,
+  isError: false,
+  isCompleted: false,
 });
 </script>
 
 <template>
   <article>
+    <h2>useToggleGroup</h2>
     <p>Checking one box automatically unchecks the others.</p>
     <label>
       <span>isFoo</span>
@@ -24,15 +30,20 @@ const { firstName, lastName } = useToggleGroup({
   </article>
 
   <article>
-    <p>You can also initialize a toggle group from an object.</p>
+    <p>Switch to any status</p>
 
     <label>
-      <span>firstName</span>
-      <input type="checkbox" v-model="firstName" />
+      <span>isPending</span>
+      <input type="checkbox" v-model="isPending" />
     </label>
     <label>
-      <span>lastName</span>
-      <input type="checkbox" v-model="lastName" />
+      <span>isError</span>
+      <input type="checkbox" v-model="isError" />
+    </label>
+
+    <label>
+      <span>isCompleted</span>
+      <input type="checkbox" v-model="isCompleted" />
     </label>
   </article>
 </template>

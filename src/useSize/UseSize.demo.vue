@@ -19,7 +19,7 @@ const { style } = useSize(size);
 
 <template>
   <article>
-    <h2>useStyle.js</h2>
+    <h2>useSize</h2>
     <div>
       <label>
         <span>width</span>
